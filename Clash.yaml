@@ -1,5 +1,5 @@
 # Mihomo (Clash.Meta) configuration converted from Shadowrocket.conf
-# Fork 改动: 新增新加坡节点分组(仅可选项,默认不变); 新加坡/日本/美国分组正则补数据中心机场代码; rule-provider 链接改为本 fork 与 steven20027/Shadowrocket-Rules
+# Fork 改动: 新增新加坡节点分组(仅可选项,默认不变); 新增澳大利亚节点分组(仅可选项,默认不变); 新加坡/日本/美国分组正则补数据中心机场代码; rule-provider 链接改为本 fork 与 steven20027/Shadowrocket-Rules
 # Replace the subscription URL before runtime testing.
 
 mixed-port: 7890
@@ -94,7 +94,7 @@ proxy-providers:
 proxy-groups:
   - name: '🚀 节点选择'
     type: select
-    proxies: ['🇭🇰 香港节点', '🇹🇼 台湾节点', '🇯🇵 日本节点', '🇺🇸 美国节点', '🇸🇬 新加坡节点', '🌐 其他节点', DIRECT, REJECT]
+    proxies: ['🇭🇰 香港节点', '🇹🇼 台湾节点', '🇯🇵 日本节点', '🇺🇸 美国节点', '🇸🇬 新加坡节点', '🇦🇺 澳大利亚节点', '🌐 其他节点', DIRECT, REJECT]
     include-all: true
     exclude-type: direct
 
@@ -148,11 +148,21 @@ proxy-groups:
     tolerance: 50
     timeout: 5000
 
+  - name: '🇦🇺 澳大利亚节点'
+    type: url-test
+    include-all: true
+    exclude-type: direct
+    filter: '(?i)🇦🇺|AU|au|Australia|澳大利亚|澳洲|墨尔本|悉尼|SYD|MEL|BNE|PER|ADL|CBR'
+    url: https://www.gstatic.com/generate_204
+    interval: 600
+    tolerance: 50
+    timeout: 5000
+
   - name: '🌐 其他节点'
     type: url-test
     include-all: true
     exclude-type: direct
-    exclude-filter: '(?i)🇭🇰|HK|Hong|香港|深港|沪港|京港|港|🇹🇼|TW|TWN|Taiwan|Taipei|台湾|台灣|台北|台中|新北|彰化|🇯🇵|JP|Japan|Tokyo|日本|东京|大阪|🇺🇸|US|USA|America|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约|沪美|美|🇸🇬|SG|Singapore|新加坡|狮城|SIN|SGP|TYO|NRT|OSA|KIX|HND|FUK|LAX|SFO|SJC|SEA|PDX|DEN|DFW|IAH|ATL|ORD|JFK|EWR|MIA|PHX|LAS|NYC'
+    exclude-filter: '(?i)🇭🇰|HK|Hong|香港|深港|沪港|京港|港|🇹🇼|TW|TWN|Taiwan|Taipei|台湾|台灣|台北|台中|新北|彰化|🇯🇵|JP|Japan|Tokyo|日本|东京|大阪|🇺🇸|US|USA|America|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约|沪美|美|🇸🇬|SG|Singapore|新加坡|狮城|SIN|SGP|🇦🇺|AU|au|Australia|澳大利亚|澳洲|墨尔本|悉尼|SYD|MEL|BNE|PER|ADL|CBR|TYO|NRT|OSA|KIX|HND|FUK|LAX|SFO|SJC|SEA|PDX|DEN|DFW|IAH|ATL|ORD|JFK|EWR|MIA|PHX|LAS|NYC'
     url: https://www.gstatic.com/generate_204
     interval: 600
     tolerance: 50
