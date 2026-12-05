@@ -7,7 +7,7 @@ allow-lan: false
 mode: rule
 log-level: info
 tcp-concurrent: true
-ipv6: false
+ipv6: true
 
 tun:
   enable: true
@@ -38,7 +38,7 @@ hosts:
 
 dns:
   enable: true
-  ipv6: false
+  ipv6: true
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   use-hosts: true
